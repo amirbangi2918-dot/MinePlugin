@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MinePlugins — Plugin Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d150f;--panel:#17251a;--panel2:#203426;--line:#3e6042;--green:#69c94c;--lime:#b5f28b;--muted:#a1b39c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#365d37,transparent 42%),var(--bg);color:#f1f7ed;font-family:Vazirmatn,Tahoma,sans-serif}
+header{text-align:center;padding:35px 16px 28px;background:#122017cc;border-bottom:3px solid #365537;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;opacity:.08;background-image:linear-gradient(45deg,#b5f28b 25%,transparent 25%),linear-gradient(-45deg,#b5f28b 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#b5f28b 75%),linear-gradient(-45deg,transparent 75%,#b5f28b 75%);background-size:30px 30px;background-position:0 0,0 15px,15px -15px,-15px 0}
+.logo{font-size:clamp(32px,6vw,56px);font-weight:900;text-shadow:4px 4px #29452c;position:relative}.logo span{color:var(--lime)}.subtitle{color:#c2d6bc;position:relative;font-size:13px}
+main{max-width:1150px;margin:auto;padding:25px 16px 60px}
+.search{background:linear-gradient(145deg,#213726,#142117);border:1px solid #496d49;border-bottom:4px solid #2c482f;border-radius:8px;padding:20px;box-shadow:0 14px 38px #0005}
+label{font-weight:800;display:block;margin-bottom:9px}.searchrow{display:flex;gap:9px}
+input,select{background:#0d180f;color:white;border:2px solid #3e6042;border-radius:5px;padding:12px;font:600 14px Vazirmatn;outline:none}
+input{flex:1;min-width:0;direction:ltr;text-align:left}input:focus,select:focus{border-color:var(--lime)}
+button{font:800 13px Vazirmatn;cursor:pointer;color:white;background:linear-gradient(#79d35a,#478d35);border:1px solid #a9ed82;border-bottom:4px solid #32652b;border-radius:5px;padding:10px 17px}
+button:disabled{opacity:.6;cursor:wait}.options{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.options select{min-width:145px}.hint,.muted{font-size:11px;color:var(--muted)}.hint{margin-top:10px}
+.status{padding:13px 2px;min-height:36px;color:#d1e5c9;font-size:13px}
+.resultsHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px}.resultsHead h2{font-size:17px;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#1c3020,#121e15);border:1px solid #3d5d3e;border-bottom:4px solid #263e29;border-radius:7px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:9px;box-shadow:0 8px 22px #0003}
+.cardtop{display:flex;gap:11px;align-items:center}.icon{width:54px;height:54px;object-fit:cover;border-radius:7px;background:#0c160e;border:1px solid #456544}.title{font-size:14px;font-weight:900;line-height:1.5}.author{font-size:11px;color:#9eb398}.desc{font-size:12px;color:#c1d0bb;line-height:1.8;min-height:43px}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:10px;color:#c5e8b7;background:#243c27;border:1px solid #3d6040;padding:3px 7px;border-radius:20px}.meta{display:flex;justify-content:space-between;color:#9fb49a;font-size:11px;border-top:1px solid #314a33;padding-top:8px}.cardactions{display:flex;gap:7px;margin-top:auto}.cardactions a{flex:1;text-align:center;text-decoration:none;color:#e8f5e2;background:#2e5732;border:1px solid #5d8950;border-bottom:3px solid #203c24;padding:8px 5px;border-radius:4px;font-size:11px;font-weight:800}.cardactions a.secondary{background:#17261a;border-color:#466647}.cardactions button{flex:1;padding:8px 5px;font-size:11px;border-radius:4px;border-bottom-width:3px}
+.empty{grid-column:1/-1;padding:45px;text-align:center;border:1px dashed #496849;border-radius:7px;color:#a7b99f}
+.note{margin-top:20px;background:#17291b;border-right:4px solid #79c957;padding:12px 15px;color:#bdcfb6;font-size:11px;line-height:2}
+footer{text-align:center;padding:22px;color:#7f927b;border-top:1px solid #293f2b;font-size:11px}
+@media(max-width:620px){.searchrow{flex-direction:column}.searchrow button{width:100%}.grid{grid-template-columns:1fr}.options select{flex:1}}
+</style></head>
+<body>
+<header><div class="logo">MINE<span>PLUGINS</span></div><div class="subtitle">جست‌وجو و دانلود پلاگین‌های Minecraft · Paper / Spigot / Bukkit</div></header>
+<main>
+<section class="search">
+<label for="query">اسم پلاگین موردنظرت رو بنویس</label>
+<div class="searchrow"><input id="query" placeholder="مثلاً EssentialsX، LuckPerms، WorldEdit..." maxlength="100"><button id="searchBtn">جست‌وجو در مخزن‌ها ⌕</button></div>
+<div class="options">
+<select id="source"><option value="all">همه مخزن‌ها</option><option value="modrinth">Modrinth</option><option value="spiget">SpigotMC</option></select>
+<select id="version"><option value="">همه نسخه‌های ماینکرافت</option><option>1.21.8</option><option>1.21.4</option><option>1.21.1</option><option>1.20.6</option><option>1.20.4</option><option>1.20.1</option><option>1.19.4</option><option>1.18.2</option><option>1.16.5</option><option>1.12.2</option><option>1.8.8</option><option>1.8.9</option></select>
+<select id="sort"><option value="relevance">مرتبط‌ترین</option><option value="downloads">بیشترین دانلود</option><option value="newest">جدیدترین</option></select>
+</div>
+<div class="hint">برای پلاگین‌های رایگان، دکمه «دانلود مستقیم» فایل JAR رسمی را دریافت می‌کند.</div>
+</section>
+<div class="status" id="status">نام پلاگین را وارد کن و جست‌وجو را بزن.</div>
+<div class="resultsHead"><h2>نتایج پلاگین‌ها</h2><span class="muted" id="count"></span></div>
+<div class="grid" id="results"><div class="empty">🔎 منتظر جست‌وجوی تو هستیم...</div></div>
+<div class="note">دانلود مستقیم برای فایل‌های عمومی و رایگان فعال است. بعضی پلاگین‌ها به‌خاطر پولی بودن، نیاز به ورود، تأیید قوانین یا میزبانی خارجی اجازه دانلود خودکار نمی‌دهند؛ در این موارد صفحه رسمی باز می‌شود. قبل از نصب، سازگاری نسخه پلاگین با سرورت را بررسی کن.</div>
+</main><footer>MINEPLUGINS · COMMUNITY PLUGIN SEARCH</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+function card(x){
+ const direct = x.source==="Modrinth" || !x.external;
+ const action = x.source==="Modrinth"
+   ? `<button class="downloadBtn" data-source="modrinth" data-id="${esc(x.id)}">دانلود مستقیم JAR ↓</button>`
+   : x.external
+     ? `<a href="${esc(x.page)}" target="_blank" rel="noopener">صفحه دانلود ↗</a>`
+     : `<a href="${esc(x.download)}" target="_blank" rel="noopener">دانلود مستقیم JAR ↓</a>`;
+ return `<article class="card"><div class="cardtop"><img class="icon" src="${esc(x.icon||"")}" onerror="this.style.visibility='hidden'" alt=""><div><div class="title">${esc(x.title)}</div><div class="author">سازنده: ${esc(x.author||"نامشخص")} · ${esc(x.source)}</div></div></div><div class="desc">${esc(x.description||"توضیحی ثبت نشده است.")}</div><div class="tags">${(x.versions||[]).slice(0,5).map(v=>`<span class="tag">${esc(v)}</span>`).join("")}${x.type?`<span class="tag">${esc(x.type)}</span>`:""}</div><div class="meta"><span>⬇ ${fmt(x.downloads)} دانلود</span><span>${esc(x.category||"Plugin")}</span></div><div class="cardactions">${action}<a class="secondary" href="${esc(x.page)}" target="_blank" rel="noopener">صفحه رسمی</a></div></article>`
+}
+async function directModrinthDownload(projectId,button){
+ const old=button.textContent;
+ button.disabled=true;button.textContent="در حال دریافت لینک...";
+ try{
+   const loaders=["paper","spigot","bukkit","purpur","folia"];
+   const version=$("version").value;
+   const params=new URLSearchParams({loaders:JSON.stringify(loaders)});
+   if(version)params.set("game_versions",JSON.stringify([version]));
+   const res=await fetch(`https://api.modrinth.com/v2/project/${encodeURIComponent(projectId)}/version?${params}`);
+   if(!res.ok)throw new Error("نسخه‌ای از API دریافت نشد");
+   const versions=await res.json();
+   const fileVersion=versions.find(v=>Array.isArray(v.files)&&v.files.length);
+   if(!fileVersion)throw new Error("فایل JAR سازگار پیدا نشد");
+   const file=fileVersion.files.find(f=>f.primary)||fileVersion.files[0];
+   if(!file?.url)throw new Error("لینک فایل موجود نیست");
+   const a=document.createElement("a");a.href=file.url;a.download=file.filename||"";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+   button.textContent="دانلود شروع شد ✓";
+ }catch(err){
+   button.textContent="صفحه نسخه‌ها ↗";
+   button.onclick=()=>window.open(`https://modrinth.com/plugin/${encodeURIComponent(projectId)}/versions`,"_blank","noopener");
+   button.title=err.message+"؛ برای دریافت دستی صفحه نسخه‌ها باز می‌شود.";
+ }finally{button.disabled=false;if(button.textContent=== "در حال دریافت لینک...")button.textContent=old;}
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".downloadBtn");
+ if(b)directModrinthDownload(b.dataset.id,b);
+});
+async function modrinth(q,version,sort){
+ const facets=[["project_type:plugin"]];
+ if(version)facets.push([`versions:${version}`]);
+ const index=sort==="relevance"?"relevance":sort;
+ const url=`https://api.modrinth.com/v2/search?query=${encodeURIComponent(q)}&facets=${encodeURIComponent(JSON.stringify(facets))}&index=${index}&limit=30`;
+ const r=await fetch(url,{headers:{"Accept":"application/json"}});
+ if(!r.ok)throw Error("Modrinth API: HTTP "+r.status);
+ const d=await r.json();
+ return (d.hits||[]).map(x=>({id:x.project_id,title:x.title,author:x.author,description:x.description,icon:x.icon_url,downloads:x.downloads,versions:x.versions||[],source:"Modrinth",type:"Plugin",page:`https://modrinth.com/plugin/${x.slug||x.project_id}`}));
+}
+async function spiget(q,version,sort){
+ const order=sort==="downloads"?"-downloads":sort==="newest"?"-releaseDate":"-rating";
+ const url=`https://api.spiget.org/v2/search/resources/${encodeURIComponent(q)}?size=30&sort=${order}&fields=id,name,tag,description,downloads,version,icon,external,file,releaseDate`;
+ const r=await fetch(url,{headers:{"Accept":"application/json"}});
+ if(!r.ok)throw Error("Spiget API: HTTP "+r.status);
+ const arr=await r.json();
+ return (Array.isArray(arr)?arr:[]).map(x=>({id:x.id,title:x.name,author:"SpigotMC",description:x.tag||x.description||"",icon:x.icon?.url?`https://www.spigotmc.org/${x.icon.url}`:"",downloads:x.downloads,versions:x.version?[x.version]:[],source:"SpigotMC",type:x.external?"External":"Resource",external:!!x.external,page:`https://www.spigotmc.org/resources/${x.id}/`,download:x.external?`https://www.spigotmc.org/resources/${x.id}/`:`https://api.spiget.org/v2/resources/${x.id}/download`}));
+}
+async function search(){
+ const q=$("query").value.trim(),source=$("source").value,version=$("version").value,sort=$("sort").value;
+ if(!q){$("status").textContent="اول اسم پلاگین را وارد کن.";return}
+ $("searchBtn").disabled=true;$("status").textContent="در حال جست‌وجو در APIها...";$("results").innerHTML="";$("count").textContent="";
+ const tasks=[];
+ if(source==="all"||source==="modrinth")tasks.push(modrinth(q,version,sort).then(x=>({name:"Modrinth",items:x})).catch(e=>({name:"Modrinth",error:e.message,items:[]})));
+ if(source==="all"||source==="spiget")tasks.push(spiget(q,version,sort).then(x=>({name:"SpigotMC",items:x})).catch(e=>({name:"SpigotMC",error:e.message,items:[]})));
+ const settled=await Promise.all(tasks);
+ let items=settled.flatMap(x=>x.items);
+ if(version)items=items.filter(x=>x.versions.length===0||x.versions.includes(version));
+ if(sort==="downloads")items.sort((a,b)=>b.downloads-a.downloads);
+ $("count").textContent=`${items.length} نتیجه`;
+ $("results").innerHTML=items.length?items.map(card).join(""):`<div class="empty">نتیجه‌ای پیدا نشد. املای اسم را عوض کن یا مخزن دیگری را انتخاب کن.<br><small>${settled.filter(x=>x.error).map(x=>esc(x.name+": "+x.error)).join(" · ")}</small></div>`;
+ $("status").textContent=settled.filter(x=>x.error).length?`برخی مخزن‌ها پاسخ ندادند: ${settled.filter(x=>x.error).map(x=>x.name).join("، ")}`:"جست‌وجو تمام شد.";
+ $("searchBtn").disabled=false;
+}
+$("searchBtn").addEventListener("click",search);
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+</script></body></html>
